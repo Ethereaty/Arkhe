@@ -131,6 +131,15 @@ from arkhe.mrbayes_continue import (
     write_continue_nexus,
 )
 from arkhe.mrbayes_diagnostics import parse_mrbayes_diagnostics
+from arkhe.bayes_seeds import (
+    frozen_seed_pair,
+    mrbayes_analysis_block,
+    mrbayes_seed_policy,
+    native_seed_evidence,
+    setup_seeded_nexus,
+    validate_rank_seed_headroom,
+    validate_seeded_nexus,
+)
 from arkhe.mpi_tools import MpiToolError, resolve_mrbayes_execution
 from arkhe.i18n import ENGLISH, SIMPLIFIED_CHINESE, current_language, display_settings, translate
 from arkhe.coi import (
@@ -723,6 +732,10 @@ class AnalysisConfig:
     diagnfreq: int | None = None
     checkpoint: bool = False
     checkfreq: int | None = None
+
+    seed: int | None = None
+    swapseed: int | None = None
+    seed_initialization: str | None = None
 
     def bind_partitions(self, partitions: list[Partition]) -> "AnalysisConfig":
         """Return a validated config bound to exact charset/partition ranges."""
@@ -1336,6 +1349,7 @@ def record_manifest_command(
     stdout_path: Path | None = None,
     stderr_path: Path | None = None,
     warnings: Iterable[str] = (),
+    seed_evidence: dict[str, object] | None = None,
 ) -> dict[str, object]:
     """Record the complete command, times, seed, exit code, and output hashes."""
     document = load_manifest()
@@ -1344,6 +1358,8 @@ def record_manifest_command(
         commands = []
         document["commands"] = commands
     seeds = extract_command_random_seeds(command)
+    if seed_evidence is not None:
+        seeds = [str(value) for value in seed_evidence["requested"].values()]
     commands.append(
         {
             "tool": tool_name,
@@ -1356,6 +1372,7 @@ def record_manifest_command(
             "stdout_path": str(stdout_path) if stdout_path is not None else None,
             "stderr_path": str(stderr_path) if stderr_path is not None else None,
             "warnings": [str(item) for item in warnings],
+            **({"seed_evidence": seed_evidence} if seed_evidence is not None else {}),
         }
     )
     exit_codes = document.get("exit_codes")
@@ -4120,6 +4137,10 @@ def format_mrbayes_block(partitions: list[Partition], settings: AnalysisConfig) 
         lines.append(f"    unlink {unlink_args};")
     lines.append(f"    prset applyto=(all) ratepr={settings.ratepr};")
     lines.append(f"    log start filename={quote_nexus_label(settings.log_filename)} replace;")
+    seeds = frozen_seed_pair({"seed": settings.seed, "swapseed": settings.swapseed})
+    if seeds is not None:
+        validate_rank_seed_headroom(seeds["seed"], settings.nruns * settings.nchains)
+        lines.append(f"    set seed={seeds['seed']} swapseed={seeds['swapseed']};")
     mcmcp_values = (
         "    mcmcp savebrlens=yes "
         f"ngen={settings.ngen} samplefreq={settings.samplefreq} "
@@ -4382,11 +4403,11 @@ def check_mrbayes_block(text: str) -> tuple[list[str], list[str]]:
     """Check required MrBayes block commands and their order."""
     warnings: list[str] = []
     errors: list[str] = []
-    block_match = re.search(r"(?is)\bbegin\s+mrbayes\s*;(.+?)\bend\s*;", text)
-    if block_match is None:
-        errors.append("Missing 'begin mrbayes;' block.")
+    try:
+        block = mrbayes_analysis_block(text)
+    except ValueError as error:
+        errors.append(str(error))
         return warnings, errors
-    block = block_match.group(1)
     lower = block.lower()
     required = ["mcmcp", "mcmc", "sump", "sumt"]
     for keyword in required:
@@ -4566,7 +4587,12 @@ def generate_mrbayes_nexus_files(
     mapping_path = output_dir / MRBAYES_TAXON_MAPPING_FILE.name
 
     mrbayes_block = format_mrbayes_block(partitions, settings)
-    full_nexus = format_nexus_data_block(records, ntax, nchar) + "\n" + mrbayes_block
+    data_block = format_nexus_data_block(records, ntax, nchar)
+    seeds = {"seed": settings.seed, "swapseed": settings.swapseed,
+             "seed_initialization": settings.seed_initialization}
+    if mrbayes_seed_policy(seeds) is not None:
+        data_block = setup_seeded_nexus(data_block, frozen_seed_pair(seeds))
+    full_nexus = data_block + "\n" + mrbayes_block
 
     write_text(block_path, mrbayes_block)
     write_text(full_nexus_path, full_nexus)
@@ -8426,6 +8452,8 @@ def collect_mrbayes_settings(
             ratepr=str(settings.get("ratepr", "variable")),
             diagnfreq=int(settings.get("diagnfreq", 10000)),
             checkpoint=True,
+            seed_initialization=mrbayes_seed_policy(settings),
+            **(frozen_seed_pair(settings) or {}),
             checkfreq=int(settings.get("checkfreq", settings.get("diagnfreq", 10000))),
         )
     print(translate("\nMrBayes parameters"))
@@ -9649,8 +9677,9 @@ def generate_mrbayes_nexus_file() -> None:
             "burnin": settings.burnin,
             "burnin_mode": settings.burnin_mode,
             "log_filename": settings.log_filename,
-            "random_seed": None,
-            "swap_seed": None,
+            "random_seed": settings.seed,
+            "swap_seed": settings.swapseed,
+            **({"seed_initialization": settings.seed_initialization} if settings.seed_initialization else {}),
         },
     )
     if settings.biological_outgroups:
@@ -10653,6 +10682,25 @@ def run_iqtree() -> None:
     )
 
 
+def _mrbayes_initial_seed_evidence(log_path: Path) -> dict[str, object] | None:
+    settings = (ACTIVE_WORKFLOW_DEFAULTS or {}).get("mrbayes", {})
+    requested = frozen_seed_pair(settings)
+    policy = mrbayes_seed_policy(settings)
+    return native_seed_evidence(log_path, requested, policy=policy) if requested is not None else None
+
+
+def _validate_mrbayes_setup_seeds(checked_nexus: Path) -> None:
+    settings = (ACTIVE_WORKFLOW_DEFAULTS or {}).get("mrbayes", {})
+    if mrbayes_seed_policy(settings) is not None:
+        validate_seeded_nexus(checked_nexus, frozen_seed_pair(settings))
+
+
+def _mrbayes_setup_seed_error(evidence: Mapping[str, object] | None) -> str | None:
+    if evidence is not None and evidence.get("seed_initialization") and evidence.get("state") != "confirmed":
+        return "MrBayes did not confirm the frozen seed pair during model setup and MCMC startup"
+    return None
+
+
 def run_mrbayes() -> None:
     """Run MrBayes or print the exact command, then archive and summarize results."""
     operation = "Run MrBayes with the generated combined_multigene_for_BI.nex file."
@@ -10687,6 +10735,7 @@ def run_mrbayes() -> None:
     )
     try:
         checked_result = prepare_mrbayes_checked_nexus(input_nexus)
+        _validate_mrbayes_setup_seeds(checked_result["checked_nexus"])
     except (OSError, ValueError) as error:
         print(translate("\nMrBayes NEXUS safety check failed. Execution stopped."))
         print(str(error))
@@ -10792,6 +10841,8 @@ def run_mrbayes() -> None:
     returncode = run_command_streaming(command, run_dir, log_path)
     elapsed_seconds = time.monotonic() - started_at
     manifest_ended_at = datetime.now().astimezone().isoformat(timespec="milliseconds")
+    seed_evidence = _mrbayes_initial_seed_evidence(log_path)
+    seed_error = _mrbayes_setup_seed_error(seed_evidence)
     record_manifest_command(
         "MrBayes",
         command,
@@ -10802,7 +10853,13 @@ def run_mrbayes() -> None:
         probe_tool_version(mb_command, "-v"),
         stdout_path=log_path,
         stderr_path=log_path,
+        seed_evidence=seed_evidence,
+        warnings=[seed_error] if seed_error else [],
     )
+    if seed_error:
+        update_run_status_section("mcmc_convergence", "indeterminate", {"reasons": [seed_error], "metrics": {}})
+        update_last_action("Run MrBayes", "failed", seed_error)
+        return
 
     assessment = assess_mrbayes_outputs(run_dir, elapsed_seconds, returncode)
     keep_dir = MRBAYES_KEEP_DIR
@@ -12819,6 +12876,7 @@ def _phase5_runtime_defaults(
     }
     iqtree = dict(parameters.get("iqtree", {}))
     mrbayes = dict(parameters.get("mrbayes", {}))
+    seeds = frozen_seed_pair(mrbayes) if workflow.workflow_semantics_version == 2 else None
     mrbayes_resource = dict(parameters.get("mrbayes_resource", {}))
     project_mrbayes = dict(project.analysis_defaults.get("mrbayes", {}))
     partition_models = project_mrbayes.get("partition_models", {})
@@ -12878,6 +12936,8 @@ def _phase5_runtime_defaults(
             "nchains": int(mrbayes.get("nchains", 4)),
             "nruns": int(mrbayes.get("nruns", 2)),
             "burnin_fraction": float(mrbayes.get("burninfrac", 0.25)),
+            **(seeds or {}),
+            "seed_initialization": mrbayes_seed_policy(mrbayes) if workflow.workflow_semantics_version == 2 else None,
             "partition_models": dict(partition_models),
         },
         "execution": {
@@ -13972,36 +14032,41 @@ def _phase5_parallel_handler(
         elif not MRBAYES_FULL_NEXUS_FILE.is_file():
             immediate[MRBAYES] = StepOutcome.failed("MrBayes NEXUS input is missing")
         else:
-            checked = prepare_mrbayes_checked_nexus(MRBAYES_FULL_NEXUS_FILE)
-            checked_nexus = Path(checked["checked_nexus"])
-            command = tuple((*phase5_mrbayes_command_prefix(executable), checked_nexus.name))
-            if isinstance(resource, dict):
-                print("\nMrBayes resource summary:")
-                print(f"- Build: {resource.get('build')}")
-                print(f"- nruns/nchains: {resource.get('nruns')} x {resource.get('nchains')}")
-                print(f"- Total chains: {resource.get('total_chains')}")
-                print(f"- Effective processes: {resource.get('effective_processes')}")
-                print(f"- MPI launcher: {resource.get('launcher') or 'not used'}")
-                print(f"- Command: {format_command(command)}")
-                iqtree_resource = dict(defaults.get("execution", {})).get("iqtree_resource", {})
-                maximum = iqtree_resource.get("max_threads") if isinstance(iqtree_resource, dict) else None
-                if IQTREE in steps and maximum is not None:
-                    print(
-                        "- Both tasks may use at most: "
-                        f"{int(maximum) + int(resource.get('effective_processes', 1))} CPU execution units"
+            try:
+                checked = prepare_mrbayes_checked_nexus(MRBAYES_FULL_NEXUS_FILE)
+                checked_nexus = Path(checked["checked_nexus"])
+                _validate_mrbayes_setup_seeds(checked_nexus)
+            except (ValueError, OSError) as error:
+                immediate[MRBAYES] = StepOutcome.failed(str(error))
+            else:
+                command = tuple((*phase5_mrbayes_command_prefix(executable), checked_nexus.name))
+                if isinstance(resource, dict):
+                    print("\nMrBayes resource summary:")
+                    print(f"- Build: {resource.get('build')}")
+                    print(f"- nruns/nchains: {resource.get('nruns')} x {resource.get('nchains')}")
+                    print(f"- Total chains: {resource.get('total_chains')}")
+                    print(f"- Effective processes: {resource.get('effective_processes')}")
+                    print(f"- MPI launcher: {resource.get('launcher') or 'not used'}")
+                    print(f"- Command: {format_command(command)}")
+                    iqtree_resource = dict(defaults.get("execution", {})).get("iqtree_resource", {})
+                    maximum = iqtree_resource.get("max_threads") if isinstance(iqtree_resource, dict) else None
+                    if IQTREE in steps and maximum is not None:
+                        print(
+                            "- Both tasks may use at most: "
+                            f"{int(maximum) + int(resource.get('effective_processes', 1))} CPU execution units"
+                        )
+                tasks.append(
+                    CommandTask(
+                        MRBAYES,
+                        command,
+                        MRBAYES_DIR,
+                        MRBAYES_DIR / "parallel.stdout.log",
+                        MRBAYES_DIR / "parallel.stderr.log",
+                        expected_globs=("*.con.tre", "*.mcmc", "*.run1.p", "*.run2.p", "*.run1.t", "*.run2.t"),
+                        completion_markers=("Analysis completed",),
+                        completion_log_paths=(MRBAYES_DIR / "BI log.txt", MRBAYES_DIR / "log.txt"),
                     )
-            tasks.append(
-                CommandTask(
-                    MRBAYES,
-                    command,
-                    MRBAYES_DIR,
-                    MRBAYES_DIR / "parallel.stdout.log",
-                    MRBAYES_DIR / "parallel.stderr.log",
-                    expected_globs=("*.con.tre", "*.mcmc", "*.run1.p", "*.run2.p", "*.run1.t", "*.run2.t"),
-                    completion_markers=("Analysis completed",),
-                    completion_log_paths=(MRBAYES_DIR / "BI log.txt", MRBAYES_DIR / "log.txt"),
                 )
-            )
     results = run_parallel_commands(tasks) if tasks else {}
     outcomes = dict(immediate)
     for task in tasks:
@@ -14009,6 +14074,8 @@ def _phase5_parallel_handler(
         output_files = [
             path for path in task.cwd.iterdir() if path.is_file() and path.stat().st_size > 0
         ]
+        seed_evidence = _mrbayes_initial_seed_evidence(result.stdout_path) if task.task_id == MRBAYES else None
+        seed_error = _mrbayes_setup_seed_error(seed_evidence)
         record_manifest_command(
             "IQ-TREE" if task.task_id == IQTREE else "MrBayes",
             list(task.command),
@@ -14024,8 +14091,13 @@ def _phase5_parallel_handler(
             else probe_tool_version(task.command[0]),
             stdout_path=result.stdout_path,
             stderr_path=result.stderr_path,
-            warnings=result.warnings,
+            warnings=(*result.warnings, seed_error) if seed_error else result.warnings,
+            seed_evidence=seed_evidence,
         )
+        if seed_error:
+            update_run_status_section("mcmc_convergence", "indeterminate", {"reasons": [seed_error], "metrics": {}})
+            outcomes[MRBAYES] = StepOutcome.failed(seed_error)
+            continue
         if task.task_id == MRBAYES:
             diagnostics = parse_mrbayes_diagnostics(
                 [
