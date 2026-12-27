@@ -1,0 +1,369 @@
+1
+00:00:00,380 --> 00:00:03,820
+Start with four markers and five samples.
+
+2
+00:00:03,910 --> 00:00:08,487
+Open Projects to keep the
+files and results together.
+
+3
+00:00:08,850 --> 00:00:12,360
+Name the project,
+then select Create folder.
+
+4
+00:00:12,450 --> 00:00:16,027
+Add a folder for the original sequences.
+
+5
+00:00:16,340 --> 00:00:19,130
+Import the sequences and sample table.
+
+6
+00:00:19,220 --> 00:00:23,210
+Select all four FASTA files
+for a combined analysis.
+
+7
+00:00:23,300 --> 00:00:27,060
+Attach the sample table to
+match records by specimen.
+
+8
+00:00:27,150 --> 00:00:31,460
+Choose the animal workflow
+and check the marker names.
+
+9
+00:00:31,550 --> 00:00:35,300
+Open the table and search
+for a specimen by name.
+
+10
+00:00:35,390 --> 00:00:40,230
+Check that all four records share a
+sample ID. Expand one for details.
+
+11
+00:00:40,320 --> 00:00:42,897
+These sequences use code 9.
+
+12
+00:00:43,710 --> 00:00:47,930
+Open the coverage grid to
+check for missing markers.
+
+13
+00:00:48,020 --> 00:00:52,135
+Read the warnings before
+starting the analysis.
+
+14
+00:00:52,940 --> 00:00:57,070
+Give the analysis a name that
+describes the data and method.
+
+15
+00:00:57,160 --> 00:00:59,870
+Select both inference methods.
+
+16
+00:00:59,960 --> 00:01:03,130
+A thousand generations
+will test the workflow.
+
+17
+00:01:03,220 --> 00:01:07,100
+Keep the current model
+and select four cores.
+
+18
+00:01:07,190 --> 00:01:10,410
+Choose the designated
+outgroup for this example.
+
+19
+00:01:10,500 --> 00:01:14,615
+Keep the default seed
+and skip the extra tests.
+
+20
+00:01:14,860 --> 00:01:18,380
+Start the run. Your files
+stay on this computer.
+
+21
+00:01:18,470 --> 00:01:22,432
+Follow the alignment
+and trimming steps here.
+
+22
+00:01:23,180 --> 00:01:27,530
+Notice the warning. The short
+Bayesian run didn't converge.
+
+23
+00:01:27,620 --> 00:01:30,351
+Check the labels on the tree.
+
+24
+00:01:30,640 --> 00:01:34,570
+Open Branch diagnostics to
+find branches worth checking.
+
+25
+00:01:34,660 --> 00:01:38,750
+You can compare the trees,
+but the Bayesian result is provisional.
+
+26
+00:01:38,840 --> 00:01:41,620
+Return to the tree and save the figure.
+
+27
+00:01:41,710 --> 00:01:45,440
+Open the tree editor and
+select the internal node.
+
+28
+00:01:45,530 --> 00:01:50,100
+Rotate the branch. The order changes,
+but the topology stays the same.
+
+29
+00:01:50,190 --> 00:01:54,844
+Fold the group for a simpler view,
+then undo the fold.
+
+30
+00:01:55,450 --> 00:01:59,620
+Name the edited copy and
+save a separate version.
+
+31
+00:01:59,710 --> 00:02:02,133
+Download the Newick file.
+
+32
+00:02:02,560 --> 00:02:06,983
+Open Alignment and select
+COI from the marker list.
+
+33
+00:02:07,620 --> 00:02:12,351
+Switch to the trimmed alignment
+and jump to column 111.
+
+34
+00:02:13,260 --> 00:02:17,040
+Save the alignment as FASTA,
+then open Distances.
+
+35
+00:02:17,130 --> 00:02:20,399
+Switch to K2P and check the overlap.
+
+36
+00:02:21,750 --> 00:02:24,100
+Choose two samples.
+
+37
+00:02:24,970 --> 00:02:28,720
+Find the same pair on the
+tree and in the alignment.
+
+38
+00:02:28,810 --> 00:02:33,790
+Use the filter to show just the
+sites where the samples differ.
+
+39
+00:02:33,880 --> 00:02:37,820
+Open Markers to see what
+changed after trimming.
+
+40
+00:02:37,910 --> 00:02:43,948
+Run a separate tree search for each marker,
+using its trimmed alignment.
+
+41
+00:02:44,050 --> 00:02:48,530
+Select COI on the right.
+Keep the combined tree on the left.
+
+42
+00:02:48,620 --> 00:02:51,910
+Click a branch to see which
+samples it separates.
+
+43
+00:02:52,000 --> 00:02:55,470
+Download the table to save the comparison.
+
+44
+00:02:55,560 --> 00:02:59,300
+Open Sensitivity to test a
+different set of choices.
+
+45
+00:02:59,390 --> 00:03:02,770
+Keep the model fixed and
+omit one marker at a time.
+
+46
+00:03:02,860 --> 00:03:06,129
+Test all columns and the 80% filter.
+
+47
+00:03:06,390 --> 00:03:10,510
+Preview the root placement
+without changing the original tree.
+
+48
+00:03:10,600 --> 00:03:15,408
+Seven settings and three seeds
+give twenty-one searches.
+
+49
+00:03:16,230 --> 00:03:20,268
+Confirm the plan and
+follow the progress here.
+
+50
+00:03:20,660 --> 00:03:26,698
+Choose seed 101. Compare the trees
+before and after removing the marker.
+
+51
+00:03:28,740 --> 00:03:32,910
+Track each original split
+across the different settings.
+
+52
+00:03:33,000 --> 00:03:37,800
+Select Losses only. The counts show
+how often a split was retained.
+
+53
+00:03:37,890 --> 00:03:40,770
+Return to Projects and open References.
+
+54
+00:03:40,860 --> 00:03:44,610
+Import the archive records
+for all five specimens.
+
+55
+00:03:44,700 --> 00:03:48,310
+Expand a record to check
+its source and marker.
+
+56
+00:03:48,400 --> 00:03:51,660
+For missing labels, open the sample table.
+
+57
+00:03:51,750 --> 00:03:56,160
+Match the full accession number,
+including its version.
+
+58
+00:03:56,250 --> 00:04:02,212
+Fill in the correct gene for each
+remaining row, then save the records.
+
+59
+00:04:02,560 --> 00:04:06,310
+Compare the completed run
+with the archived sequences.
+
+60
+00:04:06,400 --> 00:04:11,510
+Fifteen match in full. Five match
+as fragments. Save the table.
+
+61
+00:04:11,600 --> 00:04:15,485
+Reopen the analysis
+from its project folder.
+
+62
+00:04:15,670 --> 00:04:18,620
+Verify the saved files before exporting.
+
+63
+00:04:18,710 --> 00:04:24,280
+Choose Study HTML. Check which
+sample details the report includes.
+
+64
+00:04:24,370 --> 00:04:27,350
+Open the downloaded file offline.
+
+65
+00:04:27,440 --> 00:04:30,248
+Now open the Marker trees tab.
+
+66
+00:04:31,000 --> 00:04:35,140
+Select a tip, then follow it
+back to the source records.
+
+67
+00:04:35,230 --> 00:04:39,884
+Check the accession, sample
+ID and reference sequence.
+
+68
+00:04:40,020 --> 00:04:45,360
+Already have an alignment? Open Tools
+and choose Reanalyse aligned DNA.
+
+69
+00:04:45,450 --> 00:04:50,290
+Load the fern alignment and
+its published reference tree.
+
+70
+00:04:50,380 --> 00:04:53,140
+Check the files before
+you start the search.
+
+71
+00:04:53,230 --> 00:04:57,240
+Sixty labels match exactly.
+Check the remaining pair.
+
+72
+00:04:57,330 --> 00:05:01,960
+Confirm the extra underscore
+before approving the match.
+
+73
+00:05:02,050 --> 00:05:06,858
+All sixty-one tips are now linked.
+Start the new search.
+
+74
+00:05:09,000 --> 00:05:12,290
+Compare the splits on the shared tips.
+
+75
+00:05:12,380 --> 00:05:17,418
+The new tree recovers 57 of 58
+splits. Locate the conflict.
+
+76
+00:05:18,030 --> 00:05:21,684
+Save the table to inspect both groupings.
+
+77
+00:05:22,030 --> 00:05:25,500
+Reopen a saved search to review its inputs.
+
+78
+00:05:29,680 --> 00:05:33,940
+Keep the original files and
+share the reviewed results.
