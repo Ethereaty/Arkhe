@@ -1,8 +1,8 @@
 # ARKHE Studio · From FASTA files to a reviewed tree
 
-[**Download the English tutorial**](https://raw.githubusercontent.com/Ethereaty/arkhe/studio-tutorial/Arkhe-Studio-Tutorial.mp4) · [English captions](https://raw.githubusercontent.com/Ethereaty/arkhe/studio-tutorial/Arkhe-Studio-Tutorial.en.srt) · [Project home](https://github.com/Ethereaty/arkhe/tree/main)
+[**Download the English tutorial**](https://raw.githubusercontent.com/Ethereaty/arkhe/c3fc1ca4e4f29a80e05d13ff3c4c3217fbdb5cb0/Arkhe-Studio-Tutorial.mp4) · [English captions](https://raw.githubusercontent.com/Ethereaty/arkhe/c3fc1ca4e4f29a80e05d13ff3c4c3217fbdb5cb0/Arkhe-Studio-Tutorial.en.srt) · [Project home](https://github.com/Ethereaty/arkhe/tree/main)
 
-[![ARKHE Studio tutorial covering four markers, five samples and twenty sequence records](Cover.jpg)](https://raw.githubusercontent.com/Ethereaty/arkhe/studio-tutorial/Arkhe-Studio-Tutorial.mp4)
+[![ARKHE Studio tutorial covering four markers, five samples and twenty sequence records](Cover.jpg)](https://raw.githubusercontent.com/Ethereaty/arkhe/c3fc1ca4e4f29a80e05d13ff3c4c3217fbdb5cb0/Arkhe-Studio-Tutorial.mp4)
 
 **Development preview · 0.8.0.dev3**
 
