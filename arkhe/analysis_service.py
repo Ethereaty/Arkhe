@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping
 
 from .analysis import DatasetSnapshot
+from .bayes_seeds import EARLY_MRBAYES_SEED_POLICY, initial_seed_pair, validate_rank_seed_headroom
 from .coi import SUPPORTED_GENETIC_CODES, genetic_code_table
 from .i18n import translate
 from .input_standardization import read_fasta
@@ -427,6 +428,11 @@ def create_multilocus_analysis(
             "multilocus_phylogeny", analysis_goal, parameters,
             presets=presets, resource_preset=resource_preset,
         )
+        seed_pair = (
+            initial_seed_pair(settings.parameters["random_seed"])
+            if analysis_goal in {"bayesian_inference", "ml_bi"} and "random_seed" in settings.parameters
+            else None
+        )
     except ValueError as error:
         raise AnalysisCreationError(str(error)) from error
     project = store.load()
@@ -521,6 +527,16 @@ def create_multilocus_analysis(
             ),
         ),
     )
+    if seed_pair is not None:
+        mrbayes = {**resolved.resolved_parameters["mrbayes"], **seed_pair}
+        mrbayes["seed_initialization"] = EARLY_MRBAYES_SEED_POLICY
+        try:
+            validate_rank_seed_headroom(seed_pair["seed"], mrbayes["nruns"] * mrbayes["nchains"])
+        except ValueError as error:
+            raise AnalysisCreationError(str(error)) from error
+        resolved = replace(
+            resolved, resolved_parameters={**resolved.resolved_parameters, "mrbayes": mrbayes},
+        )
     requested = {
         "analysis_type": "multilocus_phylogeny",
         "analysis_goal": analysis_goal,
