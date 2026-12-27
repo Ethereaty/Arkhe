@@ -1,6 +1,6 @@
 # How to check the README figures
 
-The figures use the [five-taxon public example](../../examples/public_4gene/README.md). They are illustrations made from ARKHE 0.7.1 outputs. ARKHE 0.7.1 itself writes the alignments, Newick trees and run reports. This check uses publicly archived sequences and makes no species-delimitation claim.
+The figures use the [five-taxon public example](../../examples/public_4gene/README.md). They are illustrations made from Arkhe 0.7.1 outputs. Arkhe 0.7.1 itself writes the alignments, Newick trees and run reports. This check uses publicly archived sequences and makes no species-delimitation claim.
 
 ## Trace the highlighted tip
 
@@ -47,6 +47,6 @@ Read `latest_run.json` under each output root, then inspect `validation_summary.
 - `03_clipkit/COI_trimmed.fasta` and `06_concat/combined_multigene.fasta`
 - `09_final_tree/ML_rooted.treefile` and `reports/software_versions.tsv`
 
-The historical [reference example](../public_case_study.md) documents a different ARKHE build. All values on the current landing page are from the paired 0.7.1 runs described here.
+The historical [reference example](../public_case_study.md) documents a different Arkhe build. All values on the current landing page are from the paired 0.7.1 runs described here.
 
-[Back to ARKHE](../../README.md) · [Chinese guide](../../README.zh-CN.md)
+[Back to Arkhe](../../README.md) · [Chinese guide](../../README.zh-CN.md)

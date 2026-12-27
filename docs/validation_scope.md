@@ -1,6 +1,6 @@
 # Validation scope: 0.7.1
 
-ARKHE is a research workflow and provenance layer, not a new alignment,
+Arkhe is a research workflow and provenance layer, not a new alignment,
 phylogenetic-inference, or species-delimitation algorithm. MAFFT, ClipKIT,
 IQ-TREE and MrBayes remain the scientific engines and must be credited.
 

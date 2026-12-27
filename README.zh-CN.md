@@ -1,16 +1,16 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/ARKHE-dark.svg"><img src="docs/assets/ARKHE-light.svg" alt="ARKHE 放射状系统发育树标志" width="104"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/ARKHE-dark.svg"><img src="docs/assets/ARKHE-light.svg" alt="Arkhe 放射状系统发育树标志" width="104"></picture></p>
 
-# ARKHE
+# Arkhe
 
 **面向分类学研究的多基因建树与 COI 条形码分析**
 
 由深圳大学 **Qi Zhong** 开发。
 
-用自己的序列建树，或先试跑[果蝇](examples/arthropoda/README.md)、[灵长类](examples/vertebrata/README.md)的 COI 示例。下面用海生扁形动物的四基因数据演示如何从树的一个末端查回原始记录。
+树上标着 *Amemiyaia pacifica* 的那个末端，用了哪四条序列？
 
-树上标着 *Amemiyaia pacifica* 的那个末端，究竟用了哪四条序列？
+[对照两次建树](#两次建树哪里变了) · [查看四份原始记录](docs/readme-example/README.md#trace-the-highlighted-tip)
 
-[运行示例](#运行示例) · [分析自己的数据](#分析自己的数据) · [中文教程](ARKHE_中文使用教程.md) · [English](README.md) · [下载版本](https://github.com/Ethereaty/arkhe/releases)
+[运行示例](#运行示例) · [分析自己的数据](#分析自己的数据) · [中文教程](ARKHE_中文使用教程.md) · [English](README.md) · [下载版本](https://github.com/Ethereaty/Arkhe/releases)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/records-zh-dark.svg">
@@ -19,11 +19,11 @@
 
 *高亮末端的样本编号为 `YO20170823_01`。* [四份原始记录](docs/readme-example/README.md#trace-the-highlighted-tip)都标注了该编号。图右仅展示修剪后 COI 比对中的 15 列，建树使用全部四个基因。本文插图均省略枝长。
 
-2026 年 6 月，我在研究海生扁形动物时写了 [TreeWeaver](https://github.com/Ethereaty/arkhe/tree/66b22ffacaec662f47d80502ccd8e7cd106a7db0)，用来自动完成多基因建树的几个步骤。同年 12 月，我公开了它的后续版本 ARKHE。现在，从一棵树就能查回对应的标本、序列、参数、软件版本和分析时的警告。
+2026 年 6 月，我在研究海生扁形动物时写了 [TreeWeaver](https://github.com/Ethereaty/Arkhe/tree/66b22ffacaec662f47d80502ccd8e7cd106a7db0)，用来自动完成多基因建树的几个步骤。同年 12 月，我公开了它的后续版本 Arkhe。现在，从一棵树就能查回对应的标本、序列、参数、软件版本和分析时的警告。
 
 ## 两次建树，哪里变了？
 
-用 ARKHE 0.7.1 对同一批 20 条公开记录做两次分析，固定比对软件、建树参数和随机种子，只改变 ClipKIT 版本。两份拼接矩阵之间相差一列 28S 位点。
+用 Arkhe 0.7.1 对同一批 20 条公开记录做两次分析，固定比对软件、建树参数和随机种子，只改变 ClipKIT 版本。两份拼接矩阵之间相差一列 28S 位点。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/contrast-zh-dark.svg">
@@ -32,13 +32,15 @@
 
 *中间一列是修剪之前五个样本在同一位置的碱基。* K 表示 G 或 T。ClipKIT 2.7.0 删除了这一列，2.17.0 则保留了它。分支上的数字为 IQ-TREE 的超快速自举支持度百分数。
 
-橙色标出了两次分析中不同的分支，二者的支持度都偏低。两次分析都不足以确认 *Echinoplana* 的系统位置。 每次使用对应的矩阵单独调用 IQ-TREE，都复现了 ARKHE 流程得到的树和似然值。
+橙色标出了两次分析中不同的分支，二者的支持度都偏低（44% 和 54%）。两次分析都不足以确认 *Echinoplana* 的系统位置。每次使用对应的矩阵单独调用 IQ-TREE，都复现了 Arkhe 流程得到的树和似然值。
 
 [查看两棵原始树、位点记录与复核方法](docs/readme-example/README.md)
 
 ## 运行示例
 
-ARKHE 支持 macOS 和 Linux，要求 Python 3.9 或更高版本。下面用 Python 3.12 运行示例。离线校验会逐字节比对原始清单中的软件版本，因此本例指定 Biopython 1.85。下载并解压[源代码](https://github.com/Ethereaty/arkhe/releases/tag/v0.7.1)，进入项目根目录执行以下命令。
+用自己的序列建树，或先试跑[果蝇](examples/arthropoda/README.md)、[灵长类](examples/vertebrata/README.md)的 COI 示例。
+
+Arkhe 支持 macOS 和 Linux，要求 Python 3.9 或更高版本。下面用 Python 3.12 运行示例。离线校验会逐字节比对原始清单中的软件版本，因此本例指定 Biopython 1.85。下载并解压[源代码](https://github.com/Ethereaty/Arkhe/releases/tag/v0.7.1)，进入项目根目录执行以下命令。
 
 ```bash
 python3.12 -m venv .venv
@@ -77,10 +79,10 @@ python examples/public_4gene/run_validation.py --output-root ../arkhe-demo
 
 默认参数用于测试。按研究设计选好参数并创建分析后，用实际的分析编号和项目路径替换占位符，执行 `arkhe analysis resume ANALYSIS_ID --project-root PROJECT`。[果蝇](examples/arthropoda/README.md)和[灵长类](examples/vertebrata/README.md)示例展示了不同线粒体遗传密码表的选择。
 
-[完整参考](docs/reference.md) · [Linux 与 WSL2](docs/linux_wsl.md) · [验证范围](docs/validation_scope.md) · [持续集成](https://github.com/Ethereaty/arkhe/actions/workflows/ci.yml)
+[完整参考](docs/reference.md) · [Linux 与 WSL2](docs/linux_wsl.md) · [验证范围](docs/validation_scope.md) · [持续集成](https://github.com/Ethereaty/Arkhe/actions/workflows/ci.yml)
 
 ## 引用与参与
 
-请引用所用的 [ARKHE 版本](CITATION.cff)和实际参与分析的外部软件。发现问题时，欢迎在 [Issues](https://github.com/Ethereaty/arkhe/issues) 中提供程序版本和允许公开的最小复现示例。
+请引用所用的 [Arkhe 版本](CITATION.cff)和实际参与分析的外部软件。发现问题时，欢迎在 [Issues](https://github.com/Ethereaty/Arkhe/issues) 中提供程序版本和允许公开的最小复现示例。
 
 [参与开发](CONTRIBUTING.md) · [更新日志](CHANGELOG.md) · [MIT 许可证](LICENSE)

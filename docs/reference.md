@@ -1,4 +1,4 @@
-# ARKHE reference
+# Arkhe reference
 
 Full reference for commands, inputs, project layout, configuration and safety rules. For an overview, start with the [README](../README.md).
 
@@ -49,8 +49,8 @@ Missing external tools do not prevent project creation or data import. Use
 analysis. Selected optional COI providers are also checked by their own DAG
 nodes and become `BLOCKED_TOOL_MISSING` without blocking sibling results.
 
-ARKHE 0.7.1 supports macOS and Linux. WSL2 is expected to work
-when ARKHE and every external tool are installed inside WSL, but WSL2 has not
+Arkhe 0.7.1 supports macOS and Linux. WSL2 is expected to work
+when Arkhe and every external tool are installed inside WSL, but WSL2 has not
 yet passed the formal release-validation matrix. Native Windows is not
 currently supported.
 
@@ -78,7 +78,7 @@ arkhe --version
 arkhe --help
 ```
 
-ARKHE does not bundle MAFFT, ClipKIT, IQ-TREE, MrBayes, MPI, or BLAST. Those programs retain their own licenses and installation requirements.
+Arkhe does not bundle MAFFT, ClipKIT, IQ-TREE, MrBayes, MPI, or BLAST. Those programs retain their own licenses and installation requirements.
 
 ### Analysis workflows
 
@@ -135,7 +135,7 @@ For a rooted phylogeny, pass `--outgroup TAXON` using an ID included in the
 selected dataset. Without an outgroup Arkhe does not root ML trees; the
 MrBayes preparation step requires an outgroup. Arkhe does not choose one for you.
 
-The interface defaults to English. On the first real interactive launch, when no language preference exists, ARKHE asks for English or Simplified Chinese and saves the choice. Change it later with:
+The interface defaults to English. On the first real interactive launch, when no language preference exists, Arkhe asks for English or Simplified Chinese and saves the choice. Change it later with:
 
 ```bash
 arkhe config set-language en
@@ -182,7 +182,7 @@ At interactive prompts:
 
 ### NCBI accessions
 
-ARKHE accepts accessions pasted directly or imported from text and spreadsheet files. Plain one-accession-per-line files do not require a header. In CSV, TSV, or XLSX tables, an `accession` column may appear in any position.
+Arkhe accepts accessions pasted directly or imported from text and spreadsheet files. Plain one-accession-per-line files do not require a header. In CSV, TSV, or XLSX tables, an `accession` column may appear in any position.
 
 NCBI Entrez requests require a contact email. It can be saved once with:
 
@@ -192,9 +192,9 @@ arkhe config set-email researcher@example.org
 
 ### Existing FASTA files
 
-ARKHE can import individual FASTA files or scan a directory for filenames matching `COI`/`CO1`/`COX1`, `16S`, `18S`, and `28S`. The complete batch is validated before project files are changed.
+Arkhe can import individual FASTA files or scan a directory for filenames matching `COI`/`CO1`/`COX1`, `16S`, `18S`, and `28S`. The complete batch is validated before project files are changed.
 
-Additional focal-taxon sequences can be added later from the project home screen. A single prompt accepts a parent directory, one FASTA path, or several paths pasted or dragged in together. Directory import scans the selected directory and one level of subdirectories; multiple files assigned to the same gene are combined. If a filename does not identify the gene unambiguously, ARKHE asks the user to assign it instead of guessing. Invalid paths and FASTA validation errors stay inside the import workflow, and previously downloaded project data is preserved.
+Additional focal-taxon sequences can be added later from the project home screen. A single prompt accepts a parent directory, one FASTA path, or several paths pasted or dragged in together. Directory import scans the selected directory and one level of subdirectories; multiple files assigned to the same gene are combined. If a filename does not identify the gene unambiguously, Arkhe asks the user to assign it instead of guessing. Invalid paths and FASTA validation errors stay inside the import workflow, and previously downloaded project data is preserved.
 
 Taxon identifiers must be consistent across genes:
 
@@ -205,7 +205,7 @@ ATGACTGACCTAGCTAGCTA
 ATGACCGACCTAGCTAGCTA
 ```
 
-For records from the same organism but different accessions, ARKHE asks whether they should share a taxon ID instead of merging them silently.
+For records from the same organism but different accessions, Arkhe asks whether they should share a taxon ID instead of merging them silently.
 
 ## Project Layout
 
@@ -238,11 +238,11 @@ resolved DAG documents, temporary files, logs, status, artifacts, and reports.
 Legacy schema-1 run snapshots remain read-only compatible and resumable through
 the v1 executor.
 
-A step is not considered complete merely because a file exists. ARKHE records status, content hashes, upstream lineage, parameters, commands, and validated outputs. If an input or registered output changes, downstream artifacts become stale instead of being silently reused. Failed or interrupted attempts preserve earlier valid results and keep structured error records under `logs/errors/`.
+A step is not considered complete merely because a file exists. Arkhe records status, content hashes, upstream lineage, parameters, commands, and validated outputs. If an input or registered output changes, downstream artifacts become stale instead of being silently reused. Failed or interrupted attempts preserve earlier valid results and keep structured error records under `logs/errors/`.
 
 Files under `input/cleaned/` have normalized headers and sequence formatting. The name does not imply that they have passed translation checks, alignment review, or downstream scientific QC.
 
-Legacy projects containing numbered directories such as `00_raw`, `06_concat`, `07_iqtree`, and `08_mrbayes` remain readable. ARKHE requires recognizable project evidence before adopting a legacy directory; an unrelated directory named `runs` is not treated as a project.
+Legacy projects containing numbered directories such as `00_raw`, `06_concat`, `07_iqtree`, and `08_mrbayes` remain readable. Arkhe requires recognizable project evidence before adopting a legacy directory; an unrelated directory named `runs` is not treated as a project.
 
 ## Environment Check
 
@@ -273,7 +273,7 @@ User configuration is stored outside the installed package:
 Tool discovery follows this order:
 
 1. an explicit path in the user configuration;
-2. the ARKHE user tools directory;
+2. the Arkhe user tools directory;
 3. the current `PATH`;
 4. `/opt/homebrew/bin`;
 5. `/usr/local/bin`.
@@ -301,21 +301,21 @@ arkhe config unset mafft
 arkhe tools validate-mrbayes
 ```
 
-ARKHE does not silently switch to serial MrBayes when MPI validation fails.
+Arkhe does not silently switch to serial MrBayes when MPI validation fails.
 
 ## Safety Model
 
-ARKHE treats the current working directory as the default project candidate. It never infers a project root from the location of the Python package.
+Arkhe treats the current working directory as the default project candidate. It never infers a project root from the location of the Python package.
 
 Project, configuration, tool, run, log, workflow, report, and result writes are rejected when they target:
 
 - `site-packages` or `dist-packages`;
 - Python framework directories;
-- the ARKHE installation directory;
+- the Arkhe installation directory;
 - protected system directories;
 - a location reached through a project-internal symbolic link that escapes the project root.
 
-Installing ARKHE with `pip` naturally places the application code in Python's package directory. Runtime project data is never stored there.
+Installing Arkhe with `pip` naturally places the application code in Python's package directory. Runtime project data is never stored there.
 
 ## Advanced Compatibility Interface
 
@@ -338,7 +338,7 @@ Existing scripts remain supported; see `arkhe help legacy`.
 
 ## Reproducibility and Scientific Review
 
-ARKHE records project configuration, run snapshots, software commands, versions, timestamps, exit codes, hashes, and generated artifacts. These records support reproducibility but do not replace scientific review.
+Arkhe records project configuration, run snapshots, software commands, versions, timestamps, exit codes, hashes, and generated artifacts. These records support reproducibility but do not replace scientific review.
 
 After the reporting step, `runs/<run_id>/reports/` contains:
 
@@ -387,9 +387,9 @@ ClipKIT, IQ-TREE, MrBayes, or MPI.
 
 ## Citation and License
 
-Citation metadata is provided in [`CITATION.cff`](../CITATION.cff). Cite the exact ARKHE version used and, when the repository is publicly archived, its release DOI.
+Citation metadata is provided in [`CITATION.cff`](../CITATION.cff). Cite the exact Arkhe version used and, when the repository is publicly archived, its release DOI.
 
-ARKHE is released under the [MIT License](../LICENSE). The software is a research workflow tool and does not guarantee that an analysis is scientifically valid or suitable for publication without researcher review.
+Arkhe is released under the [MIT License](../LICENSE). The software is a research workflow tool and does not guarantee that an analysis is scientifically valid or suitable for publication without researcher review.
 
 
 ## Reliability changes in 0.7.1
@@ -415,4 +415,4 @@ command seed and reported seed are distinct fields in the execution report.
 A missing reported value remains unverified. Old workflows retain their
 original parameters. If a legacy barcode policy was unsupported, use
 `analysis show` to inspect it and create a corrected analysis with a new ID.
-No existing report is retroactively certified by upgrading ARKHE.
+No existing report is retroactively certified by upgrading Arkhe.

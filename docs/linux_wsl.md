@@ -1,6 +1,6 @@
 # Linux, server, and WSL2 use
 
-ARKHE uses the same installed `arkhe` command and immutable workflow on macOS,
+Arkhe uses the same installed `arkhe` command and immutable workflow on macOS,
 Linux workstations, Linux servers, and WSL2. There is no separate server
 analysis implementation.
 
@@ -11,9 +11,9 @@ analysis implementation.
 - A historical Linux x86_64 server acceptance verified real IQ-TREE and an
   eight-process MPI MrBayes build; its exact evidence is retained in
   `docs/phase5_6_server_mpi_validation.md`.
-- The complete ARKHE 0.6.0 four-gene release-validation run was performed on
+- The complete Arkhe 0.6.0 four-gene release-validation run was performed on
   macOS.
-- WSL2 is expected to work as a Linux environment, but ARKHE 0.6.0 has not yet
+- WSL2 is expected to work as a Linux environment, but Arkhe 0.6.0 has not yet
   passed a dedicated WSL2 host validation. Native Windows is unsupported.
 
 These statements intentionally separate code-path coverage from real
@@ -21,7 +21,7 @@ external-tool and host validation.
 
 ## Installation
 
-Create a Python environment inside Linux or WSL2, then install ARKHE from the
+Create a Python environment inside Linux or WSL2, then install Arkhe from the
 checkout or wheel:
 
 ```bash
@@ -33,7 +33,7 @@ arkhe preflight
 ```
 
 Install MAFFT, ClipKIT, IQ-TREE, MrBayes, BLAST, and MPI through the method
-approved for that server or Linux distribution. ARKHE does not silently use
+approved for that server or Linux distribution. Arkhe does not silently use
 `sudo`, change environment modules, or modify a system package manager.
 
 If a tool is not on `PATH`, record its executable explicitly:
@@ -52,9 +52,9 @@ arkhe tools status
 arkhe tools validate-mrbayes
 ```
 
-`MPI_MRBAYES_VERIFIED` means that ARKHE matched the MPI compiler and launcher,
+`MPI_MRBAYES_VERIFIED` means that Arkhe matched the MPI compiler and launcher,
 identified an MPI-enabled MrBayes executable, and completed a real
-multi-process smoke test. ARKHE does not silently fall back to a serial build.
+multi-process smoke test. Arkhe does not silently fall back to a serial build.
 
 ## Non-interactive execution
 
@@ -84,8 +84,8 @@ login node may not be visible inside a batch job.
 
 ## WSL2 notes
 
-- Install Python, ARKHE, MPI, and all scientific tools inside WSL2. Do not mix
-  Linux ARKHE with native Windows tool executables.
+- Install Python, Arkhe, MPI, and all scientific tools inside WSL2. Do not mix
+  Linux Arkhe with native Windows tool executables.
 - Prefer a project under the WSL Linux filesystem, such as
   `/home/user/projects`, for large alignments and many small log/state files.
 - Windows drives are mounted under paths such as `/mnt/c/...`; permissions,

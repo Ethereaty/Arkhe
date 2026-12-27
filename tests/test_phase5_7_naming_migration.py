@@ -361,15 +361,15 @@ class Phase57NamingMigrationTests(unittest.TestCase):
 
     def test_readmes_reserve_legacy_name_for_the_prototype_link(self) -> None:
         prototype = (
-            "[TreeWeaver](https://github.com/Ethereaty/arkhe/tree/"
+            "[TreeWeaver](https://github.com/Ethereaty/Arkhe/tree/"
             "66b22ffacaec662f47d80502ccd8e7cd106a7db0)"
         )
         for filename in ("README.md", "README.zh-CN.md"):
             with self.subTest(filename=filename):
                 readme = (ROOT / filename).read_text(encoding="utf-8")
-                self.assertIn("ARKHE", readme.lstrip().splitlines()[0])
-                self.assertEqual(["# ARKHE"], re.findall(r"^# .*", readme, re.MULTILINE))
-                intro = readme.partition("\n# ARKHE\n")[2].partition("\n## ")[0]
+                self.assertIn('alt="Arkhe ', readme.lstrip().splitlines()[0])
+                self.assertEqual(["# Arkhe"], re.findall(r"^# .*", readme, re.MULTILINE))
+                intro = readme.partition("\n# Arkhe\n")[2].partition("\n## ")[0]
                 self.assertIn(prototype, intro)
                 self.assertNotIn("treeweaver", readme.replace(prototype, "", 1).casefold())
 
@@ -386,7 +386,7 @@ class Phase57NamingMigrationTests(unittest.TestCase):
         tutorial_path = ROOT / "ARKHE_中文使用教程.md"
         tutorial = tutorial_path.read_text(encoding="utf-8")
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertTrue(tutorial.startswith("# ARKHE 中文使用教程"))
+        self.assertTrue(tutorial.startswith("# Arkhe 中文使用教程"))
         self.assertNotIn("ARKHE_中文使用教程", readme)
         self.assertIsNone(re.search(r"[\u4e00-\u9fff]", readme))
         self.assertIn("```bash", tutorial)

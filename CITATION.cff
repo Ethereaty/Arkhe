@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use ARKHE in your research, please cite the software and the exact version used."
-title: "ARKHE"
+message: "If you use Arkhe in your research, please cite the software and the exact version used."
+title: "Arkhe"
 type: software
 authors:
   - family-names: "Zhong"

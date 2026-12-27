@@ -1,12 +1,12 @@
-# Contributing to ARKHE
+# Contributing to Arkhe
 
-ARKHE welcomes focused bug reports, reproducibility improvements, documentation corrections, and well-tested workflow changes.
+Arkhe welcomes focused bug reports, reproducibility improvements, documentation corrections, and well-tested workflow changes.
 
 ## Before proposing a change
 
 1. Describe the scientific or usability problem and provide a minimal reproducible example.
 2. Do not include unpublished or personally identifiable sequence data.
-3. State the ARKHE version, operating system, Python version, external-tool versions, command, error code, and log path.
+3. State the Arkhe version, operating system, Python version, external-tool versions, command, error code, and log path.
 4. Keep changes localized. Scientific behavior changes require regression tests and an explanation of their methodological consequences.
 
 ## Development checks

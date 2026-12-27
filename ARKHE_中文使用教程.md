@@ -1,6 +1,6 @@
-# ARKHE 中文使用教程
+# Arkhe 中文使用教程
 
-ARKHE 是面向多基因系统发育分析的项目化、可复现命令行平台。它将项目数据、taxon metadata、序列 QC、MAFFT、ClipKIT、COI 密码子处理、多基因拼接、IQ-TREE、MrBayes、树比较和可复现性记录组织成一条可追踪的流程。
+Arkhe 是面向多基因系统发育分析的项目化、可复现命令行平台。它将项目数据、taxon metadata、序列 QC、MAFFT、ClipKIT、COI 密码子处理、多基因拼接、IQ-TREE、MrBayes、树比较和可复现性记录组织成一条可追踪的流程。
 
 > [!IMPORTANT]
 > 程序成功结束不等于分析结果已经可靠。MrBayes 结果还必须单独检查 ASDSF、PSRF、ESS 和原始 trace。
@@ -21,7 +21,7 @@ ARKHE 是面向多基因系统发育分析的项目化、可复现命令行平�
 
 ## 1. 快速开始
 
-进入你希望保存项目的普通工作目录，然后直接启动 ARKHE：
+进入你希望保存项目的普通工作目录，然后直接启动 Arkhe：
 
 ```bash
 mkdir -p ~/Desktop/my_phylo_project
@@ -29,7 +29,7 @@ cd ~/Desktop/my_phylo_project
 arkhe
 ```
 
-不带参数的 `arkhe` 会打开交互式项目首页。当前目录没有 ARKHE 项目时，可选择：
+不带参数的 `arkhe` 会打开交互式项目首页。当前目录没有 Arkhe 项目时，可选择：
 
 ```text
 1. 创建新项目
@@ -46,7 +46,7 @@ KC869850
 AB123456
 ```
 
-逗号、空格和换行都可以混用，例如 `KC869850, AB123456`。ARKHE 会完成 accession 解析、NCBI 下载、raw FASTA、cleaned FASTA，并引导设置样本角色，然后回到项目界面继续分析。用户不需要先制作 FASTA 或手动编辑表格。
+逗号、空格和换行都可以混用，例如 `KC869850, AB123456`。Arkhe 会完成 accession 解析、NCBI 下载、raw FASTA、cleaned FASTA，并引导设置样本角色，然后回到项目界面继续分析。用户不需要先制作 FASTA 或手动编辑表格。
 
 也可以导入 accession 文本文件、CSV/XLSX 表格或已有 FASTA。已有数据和旧项目不会因此失效。
 
@@ -60,7 +60,7 @@ arkhe resume                  # 继续最近一次分析
 arkhe status                  # 查看项目状态
 ```
 
-ARKHE 默认始终把启动命令时的当前目录作为项目候选，不会从 Python 安装位置推测项目目录。若当前目录不可写，会直接报错；若不是项目，`arkhe` 会进入创建/打开流程，而 `arkhe run` 不会偷偷创建项目或空 run。
+Arkhe 默认始终把启动命令时的当前目录作为项目候选，不会从 Python 安装位置推测项目目录。若当前目录不可写，会直接报错；若不是项目，`arkhe` 会进入创建/打开流程，而 `arkhe run` 不会偷偷创建项目或空 run。
 
 单独执行环境检查：
 
@@ -81,7 +81,7 @@ arkhe preflight
 
 ### 随时取消
 
-- 输入 `q`、`quit` 或 `exit`：安全退出 ARKHE。
+- 输入 `q`、`quit` 或 `exit`：安全退出 Arkhe。
 - 输入 `0`：取消当前操作或返回上一层。
 - 按 `Ctrl-C` 或遇到输入结束：安全退出，不显示 Python traceback。
 
@@ -111,7 +111,7 @@ project_root/
 └── logs/
 ```
 
-`input/raw/` 保存导入或下载得到的原始标准化 FASTA，`input/cleaned/` 保存完成格式规范化、等待后续科学 QC 的 FASTA，`input/accessions/` 保存 accession 输入记录。这里的 `cleaned` 不等于已经通过序列质量、翻译或比对检查；正式分析仍会单独执行 QC。ARKHE 会管理这些路径；来源归档、workflow、report 等支持目录只在真正需要时创建。
+`input/raw/` 保存导入或下载得到的原始标准化 FASTA，`input/cleaned/` 保存完成格式规范化、等待后续科学 QC 的 FASTA，`input/accessions/` 保存 accession 输入记录。这里的 `cleaned` 不等于已经通过序列质量、翻译或比对检查；正式分析仍会单独执行 QC。Arkhe 会管理这些路径；来源归档、workflow、report 等支持目录只在真正需要时创建。
 
 旧项目中的 `00_raw`、`06_concat`、`07_iqtree`、`08_mrbayes` 等目录仍然兼容；打开旧项目时不会强制迁移或破坏原结果。
 
@@ -126,19 +126,19 @@ project_root/
 | `manifest.json` | 命令、版本、时间、退出码和哈希 | 不应手动改写 |
 
 > [!NOTE]
-> 从另一个工作目录启动 ARKHE 时，分析文件仍应只写入对应项目的独立 run 目录。
+> 从另一个工作目录启动 Arkhe 时，分析文件仍应只写入对应项目的独立 run 目录。
 
 ## 3. 添加序列输入
 
-ARKHE 支持四种面向用户的输入方式。
+Arkhe 支持四种面向用户的输入方式。
 
 ### 3.1 直接粘贴 accession
 
 在创建项目或运行 `arkhe add-accessions` 后，直接输入一个或多个 accession。支持空格、逗号和换行分隔，也会自动去除重复项。
 
-同一物种的不同基因来自不同 accession 时，ARKHE 会询问它们是否属于同一个体/同一拼接单位；只有用户明确确认后才使用共同 `taxon_id`，不会按物种名擅自拼接。
+同一物种的不同基因来自不同 accession 时，Arkhe 会询问它们是否属于同一个体/同一拼接单位；只有用户明确确认后才使用共同 `taxon_id`，不会按物种名擅自拼接。
 
-NCBI 下载需要联系人邮箱。首次输入有效邮箱后，ARKHE 可将其保存到用户配置中，后续项目不必反复输入。也可以提前设置：
+NCBI 下载需要联系人邮箱。首次输入有效邮箱后，Arkhe 可将其保存到用户配置中，后续项目不必反复输入。也可以提前设置：
 
 ```bash
 arkhe config set-email your.name@example.org
@@ -146,7 +146,7 @@ arkhe config set-email your.name@example.org
 
 ### 3.2 accession 文本文件
 
-TXT、TSV 或 CSV 可以有表头，也可以只有 accession 列。ARKHE 会先解析和预览候选项，再执行下载。
+TXT、TSV 或 CSV 可以有表头，也可以只有 accession 列。Arkhe 会先解析和预览候选项，再执行下载。
 
 ### 3.3 Excel/CSV 表格
 
@@ -154,7 +154,7 @@ XLSX、CSV 和 TSV 表格可直接作为 accession 来源，不需要先复制�
 
 ### 3.4 已有 FASTA
 
-可逐个选择 FASTA，也可选择一个文件夹，让 ARKHE 按文件名识别 `COI`/`CO1`/`COX1`、`16S`、`18S` 和 `28S`。导入前会先验证全部文件，避免后一个文件出错时留下半套输入。
+可逐个选择 FASTA，也可选择一个文件夹，让 Arkhe 按文件名识别 `COI`/`CO1`/`COX1`、`16S`、`18S` 和 `28S`。导入前会先验证全部文件，避免后一个文件出错时留下半套输入。
 
 #### 后续添加本地目标物种序列
 
@@ -164,9 +164,9 @@ XLSX、CSV 和 TSV 表格可直接作为 accession 来源，不需要先复制�
 2. `添加本地目标物种 FASTA（支持文件夹/多文件）`；
 3. `选择本地 FASTA 文件或文件夹`。
 
-然后可以直接把上一级文件夹拖入 Terminal，也可以一次拖入多个 FASTA，或分几次逐个添加。每次输入后按 Enter；全部添加完后，在空白行再按一次 Enter。ARKHE 会检查文件夹当前层和下一层；同一基因的多个文件会合并导入。
+然后可以直接把上一级文件夹拖入 Terminal，也可以一次拖入多个 FASTA，或分几次逐个添加。每次输入后按 Enter；全部添加完后，在空白行再按一次 Enter。Arkhe 会检查文件夹当前层和下一层；同一基因的多个文件会合并导入。
 
-文件名含 `COI`/`CO1`/`COX1`、`16S`、`18S` 或 `28S` 时会自动识别基因；无法识别时会请用户手动指定。路径不存在、文件夹为空、文件无法读取或 FASTA 内容不合格时，ARKHE 会留在当前导入流程要求重试；现有 accession 和项目数据不会丢失。
+文件名含 `COI`/`CO1`/`COX1`、`16S`、`18S` 或 `28S` 时会自动识别基因；无法识别时会请用户手动指定。路径不存在、文件夹为空、文件无法读取或 FASTA 内容不合格时，Arkhe 会留在当前导入流程要求重试；现有 accession 和项目数据不会丢失。
 
 新项目的默认用户可见文件位置：
 
@@ -195,13 +195,13 @@ ATGACC...
 
 ### COI 注意事项
 
-COI 需要明确的 `reading_frame` 和 `genetic_code`。ARKHE 会检查翻译、内部终止密码子和完整密码子。只有在密码子相位得到保证后，才能生成 COI123、COI12 和 COI3。
+COI 需要明确的 `reading_frame` 和 `genetic_code`。Arkhe 会检查翻译、内部终止密码子和完整密码子。只有在密码子相位得到保证后，才能生成 COI123、COI12 和 COI3。
 
-ARKHE 不会自动决定删除第三密码子位点，也不会在普通修剪结果上机械删除第 3、6、9……列。
+Arkhe 不会自动决定删除第三密码子位点，也不会在普通修剪结果上机械删除第 3、6、9……列。
 
 ## 4. 设置样本角色
 
-导入序列后，ARKHE 会显示编号列表并询问 outgroup 和 focal；其余样本会明确设为 ingroup。之后也可以从项目主页选择“修改项目设置”→“交互设置 ingroup / outgroup / focal”，不必打开表格编辑器。
+导入序列后，Arkhe 会显示编号列表并询问 outgroup 和 focal；其余样本会明确设为 ingroup。之后也可以从项目主页选择“修改项目设置”→“交互设置 ingroup / outgroup / focal”，不必打开表格编辑器。
 
 `taxa.tsv` 仍是项目级真值源，适合高级用户批量编辑。示例：
 
@@ -278,7 +278,7 @@ arkhe tools install
 - macOS：`~/Library/Application Support/ARKHE/config.json`
 - Linux：`~/.config/arkhe/config.json`
 
-工具搜索顺序为：用户配置路径 → ARKHE 用户工具目录 → `PATH` → `/opt/homebrew/bin` → `/usr/local/bin`。最后两个路径同时兼容 Apple Silicon 和 Intel Homebrew 的常见安装位置。
+工具搜索顺序为：用户配置路径 → Arkhe 用户工具目录 → `PATH` → `/opt/homebrew/bin` → `/usr/local/bin`。最后两个路径同时兼容 Apple Silicon 和 Intel Homebrew 的常见安装位置。
 
 ### 旧参数兼容模式
 
@@ -295,7 +295,7 @@ arkhe --project-root "/你的项目路径" --audit-taxa
 arkhe --preflight
 ```
 
-这些是高级兼容参数。未提供 `--project-root` 时，ARKHE 以当前工作目录为准；相对路径也相对于当前工作目录解析，而不是相对于程序安装目录。`--project-info`、`--list-runs` 和 `--run-info` 等查看操作不会创建新 run 或改写历史 run。但是，单独使用 `--project-root PATH` 或 `--input-dir PATH` 会进入旧执行模式：程序会在显示交互菜单前确保项目存在（必要时创建并登记项目），并立即创建一个 run，因此这两种写法不是只读打开。只查看项目时请使用 `arkhe status` 或上述只读参数；开始分析时优先使用 `arkhe run`，它在用户确认任务前不会创建 run。
+这些是高级兼容参数。未提供 `--project-root` 时，Arkhe 以当前工作目录为准；相对路径也相对于当前工作目录解析，而不是相对于程序安装目录。`--project-info`、`--list-runs` 和 `--run-info` 等查看操作不会创建新 run 或改写历史 run。但是，单独使用 `--project-root PATH` 或 `--input-dir PATH` 会进入旧执行模式：程序会在显示交互菜单前确保项目存在（必要时创建并登记项目），并立即创建一个 run，因此这两种写法不是只读打开。只查看项目时请使用 `arkhe status` 或上述只读参数；开始分析时优先使用 `arkhe run`，它在用户确认任务前不会创建 run。
 
 taxon metadata 审计会在项目报告目录中生成：
 
@@ -328,7 +328,7 @@ preflight 检查：
 典型输出：
 
 ```text
-ARKHE environment check
+Arkhe environment check
 
 Python:
 PASS
@@ -349,21 +349,21 @@ preflight 是严格只读操作。它不会创建 `project.json`、`project_stat
 
 preflight 不会因为未检测到外部工具而自动安装软件或修改用户环境。
 
-ARKHE 会拒绝把下列位置作为项目根目录：`site-packages`、`dist-packages`、Python Framework、ARKHE 程序安装目录和系统目录（及其子目录）。
+Arkhe 会拒绝把下列位置作为项目根目录：`site-packages`、`dist-packages`、Python Framework、Arkhe 程序安装目录和系统目录（及其子目录）。
 
 ## 7. IQ-TREE 资源设置
 
 | 选项 | IQ-TREE 参数 | 说明 |
 |---|---|---|
-| 自动 | `-T AUTO` | 不设 ARKHE 人为上限 |
+| 自动 | `-T AUTO` | 不设 Arkhe 人为上限 |
 | 最多 8 核 | `-T AUTO -ntmax 8` | 限制自动选择上限 |
 | 最多 12 核 | `-T AUTO -ntmax 12` | 常用推荐值 |
 | 最多 16 核 | `-T AUTO -ntmax 16` | 适用于资源充足的环境 |
 | 自定义 `N` | `-T AUTO -ntmax N` | `N` 必须为正整数 |
 
-“最多 12 核”不等于“实际使用 12 核”。ARKHE 只从 IQ-TREE 明确输出的 `BEST NUMBER OF THREADS` 等字段记录实际线程数。软件未明确报告时，ARKHE 不会猜测。
+“最多 12 核”不等于“实际使用 12 核”。Arkhe 只从 IQ-TREE 明确输出的 `BEST NUMBER OF THREADS` 等字段记录实际线程数。软件未明确报告时，Arkhe 不会猜测。
 
-如果自定义 `N` 超过操作系统报告的逻辑核数，ARKHE 只提示警告，因为服务器调度器、容器和 CPU affinity 可能使系统报告值与实际配额不同。
+如果自定义 `N` 超过操作系统报告的逻辑核数，Arkhe 只提示警告，因为服务器调度器、容器和 CPU affinity 可能使系统报告值与实际配额不同。
 
 ## 8. MrBayes MPI 与串行版
 
@@ -371,7 +371,7 @@ ARKHE 会拒绝把下列位置作为项目根目录：`site-packages`、`dist-pa
 
 ### 验证条件
 
-ARKHE 同时检查：
+Arkhe 同时检查：
 
 - MrBayes 启动或构建信息明确包含 MPI；
 - `mpicc` 与 `mpirun`/`mpiexec` 属于同一 MPI 类型、相同版本和同一安装根；
@@ -390,7 +390,7 @@ nchains = 4
 总链数 = 2 × 4 = 8
 ```
 
-默认 MPI 进程数等于总链数。`nruns`、`nchains`、`temperature` 和 `ngen` 都是科学参数，不是普通资源开关。ARKHE 不会为了占满 CPU 而暗中更改它们。
+默认 MPI 进程数等于总链数。`nruns`、`nchains`、`temperature` 和 `ngen` 都是科学参数，不是普通资源开关。Arkhe 不会为了占满 CPU 而暗中更改它们。
 
 ### 查看工具状态
 
@@ -435,7 +435,7 @@ arkhe tools install mrbayes-mpi \
 该操作使用用户级 prefix，不需要 `sudo`，不覆盖串行 MrBayes，并记录源码来源、archive SHA-256、构建命令、日志、可执行文件 SHA-256 和验证报告。
 
 > [!WARNING]
-> OpenMPI 的 `mpicc` 不能与 MPICH 的 `mpirun` 混用。如果系统没有 MPI runtime，ARKHE 不会自动下载、安装或修改用户环境。
+> OpenMPI 的 `mpicc` 不能与 MPICH 的 `mpirun` 混用。如果系统没有 MPI runtime，Arkhe 不会自动下载、安装或修改用户环境。
 
 ### 串行回退
 
@@ -487,7 +487,7 @@ Status: SERIAL_MRBAYES
 
 `manifest.json` 应包含：
 
-- ARKHE 版本；
+- Arkhe 版本；
 - 输入文件 SHA-256；
 - 完整配置和命令；
 - 外部软件版本；
@@ -499,11 +499,11 @@ Status: SERIAL_MRBAYES
 
 ### 从任意目录启动后，文件会写到哪里？
 
-没有显式指定项目时，ARKHE 将当前工作目录作为项目候选。该目录已有 `project.json` 时会打开它；没有项目时，无参数 `arkhe` 会提供创建或打开选项。分析产物写入所选项目的 `runs/<run_id>/`，不会写进 ARKHE 或 Python 的安装目录。
+没有显式指定项目时，Arkhe 将当前工作目录作为项目候选。该目录已有 `project.json` 时会打开它；没有项目时，无参数 `arkhe` 会提供创建或打开选项。分析产物写入所选项目的 `runs/<run_id>/`，不会写进 Arkhe 或 Python 的安装目录。
 
 ### 为什么不能把 site-packages 指定为项目目录？
 
-这是防止污染 Python 安装的安全规则。ARKHE 会拒绝 `site-packages`、`dist-packages`、Python Framework、ARKHE 安装目录、系统目录及其子目录。请切换到桌面、文稿或其他普通可写工作目录。
+这是防止污染 Python 安装的安全规则。Arkhe 会拒绝 `site-packages`、`dist-packages`、Python Framework、Arkhe 安装目录、系统目录及其子目录。请切换到桌面、文稿或其他普通可写工作目录。
 
 ### 输入一半时不想继续怎么办？
 
@@ -531,4 +531,4 @@ taxon audit 会将其报告为 partial gene coverage。是否可继续应依据�
 
 ---
 
-使用 ARKHE 时，应将“流程完成”、“数据通过 QC”、“分析可靠”和“MCMC 已收敛”视为四个需要分别核对的结论。
+使用 Arkhe 时，应将“流程完成”、“数据通过 QC”、“分析可靠”和“MCMC 已收敛”视为四个需要分别核对的结论。

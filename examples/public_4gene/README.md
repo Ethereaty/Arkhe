@@ -6,7 +6,7 @@ uses five polyclad taxa and four markers: mitochondrial COI and 16S, plus
 nuclear 18S and 28S. `Cestoplana_rubrocincta` is declared as the outgroup.
 
 The accession table supplies one stable `taxon_id` for all genes from the same
-taxon. ARKHE therefore does not guess cross-gene sample mappings.
+taxon. Arkhe therefore does not guess cross-gene sample mappings.
 
 ## Recommended: frozen native analysis demonstration
 
@@ -69,7 +69,7 @@ arkhe add-accessions \
   --focal-taxon Amemiyaia_pacifica
 ```
 
-The email is sent to NCBI Entrez as the required contact address. ARKHE
+The email is sent to NCBI Entrez as the required contact address. Arkhe
 archives the returned GenBank records, annotation-derived feature
 coordinates, accession metadata, review status, and formal FASTA inputs.
 Batch import stops before writing formal FASTA if any requested record is not
