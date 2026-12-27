@@ -5,10 +5,10 @@ from __future__ import annotations
 import os
 import re
 import sys
-from typing import Callable, Mapping
+from collections.abc import Mapping
+from typing import Callable
 
 from .configuration import ConfigurationError, load_config, save_config
-
 
 ENGLISH = "en"
 SIMPLIFIED_CHINESE = "zh-CN"
@@ -45,11 +45,7 @@ def current_language() -> str:
     explicit = os.environ.get("ARKHE_LANGUAGE", "").strip()
     if explicit:
         return normalize_language(explicit)
-    try:
-        saved = configured_language()
-    except ConfigurationError:
-        raise
-    return saved or ENGLISH
+    return configured_language() or ENGLISH
 
 
 def set_process_language(language: str) -> str:
@@ -97,6 +93,22 @@ def ensure_interactive_language(
 
 TEXT = {
     ENGLISH: {
+        "public_help": """ARKHE — project-oriented reproducible integrative taxonomy analysis
+
+Usage:
+  arkhe                         Open the interactive analysis home
+  arkhe analysis new            Create an analysis and freeze its settings
+  arkhe analysis list           List analyses in a project
+  arkhe analysis show ID        Inspect inputs and settings
+  arkhe analysis resume [ID]    Execute the frozen workflow
+  arkhe preflight               Check installed tools
+  arkhe config                  Manage user configuration
+  arkhe tools install           Manage external tools
+  arkhe --lang en|zh-CN         Select the interface language
+  arkhe --version               Show version information
+  arkhe help legacy             Show compatibility commands
+""",
+        "missing_project_hint": "Use --project-root with the directory containing project.json. To start a new analysis, run arkhe analysis new.",
         "code_guide": "Specify --genetic-code (NCBI table): 2 vertebrates; 5 many invertebrates; 4 some cnidarians/sponges; 9 echinoderms/some flatworms; 13 ascidians; 14 some flatworms; 21 trematodes. Check the organism's annotation.",
         "exited": "Exited ARKHE.",
         "accession_audit": "Detailed accession review table:",
@@ -139,6 +151,22 @@ TEXT = {
         "return_home": "Return to project home",
     },
     SIMPLIFIED_CHINESE: {
+        "public_help": """ARKHE — 整合分类学分析
+
+用法：
+  arkhe                         打开交互式主页
+  arkhe analysis new            新建分析并保存本次设置
+  arkhe analysis list           列出项目中的分析
+  arkhe analysis show ID        查看输入和设置
+  arkhe analysis resume [ID]    按已保存的设置运行分析
+  arkhe preflight               检查外部工具
+  arkhe config                  管理用户配置
+  arkhe tools install           安装外部工具
+  arkhe --lang en|zh-CN         选择界面语言
+  arkhe --version               查看版本
+  arkhe help legacy             查看兼容命令
+""",
+        "missing_project_hint": "请用 --project-root 指定包含 project.json 的项目目录。要新建分析，请运行 arkhe analysis new。",
         "Unavailable on this platform": "当前平台不可用",
         "Present": "存在",
         "Missing": "未找到",

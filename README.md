@@ -1,4 +1,4 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/ARKHE-dark.svg"><img src="docs/assets/ARKHE-light.svg" alt="A smiling marine flatworm with a branching stripe" width="116"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/ARKHE-dark.svg"><img src="docs/assets/ARKHE-light.svg" alt="ARKHE radial phylogenetic tree logo" width="104"></picture></p>
 
 # ARKHE
 
@@ -6,9 +6,9 @@
 
 Developed by **Qi Zhong** at Shenzhen University.
 
-Which four sequences went into the tip labelled *Amemiyaia pacifica*?
+Start with your own sequences or try the COI examples for [fruit flies](examples/arthropoda/README.md) and [primates](examples/vertebrata/README.md). The four-gene example below uses marine flatworms to show how to trace a tree tip back to its source records.
 
-I started [TreeWeaver](https://github.com/Ethereaty/arkhe/tree/66b22ffacaec662f47d80502ccd8e7cd106a7db0) in June 2026 to automate multigene tree building for my marine flatworm research. I released its successor, ARKHE, publicly in December 2026. ARKHE records the specimens, sequences, settings, software versions and warnings behind each tree.
+Which four sequences went into the tip labelled *Amemiyaia pacifica*?
 
 [Run the example](#run-the-example) · [Your data](#work-with-your-own-data) · [Reference](docs/reference.md) · [Chinese guide](README.zh-CN.md) · [Releases](https://github.com/Ethereaty/arkhe/releases)
 
@@ -18,6 +18,8 @@ I started [TreeWeaver](https://github.com/Ethereaty/arkhe/tree/66b22ffacaec662f4
 </picture>
 
 *The highlighted tip represents isolate `YO20170823_01`.* All four [source records](docs/readme-example/README.md#trace-the-highlighted-tip) name that isolate. The tree uses all four genes. The letters show 15 columns of the trimmed COI alignment. Both figures show topology and bootstrap support, with branch lengths omitted.
+
+I started [TreeWeaver](https://github.com/Ethereaty/arkhe/tree/66b22ffacaec662f47d80502ccd8e7cd106a7db0) in June 2026 to automate multigene tree building for my marine flatworm research. I released its successor, ARKHE, publicly in December 2026. ARKHE records the specimens, sequences, settings, software versions and warnings behind each tree.
 
 ## What changed between two runs?
 
@@ -50,6 +52,8 @@ arkhe --version
 ```bash
 python examples/public_4gene/frozen_inputs/verify_offline.py --output ../arkhe-records
 ```
+
+Open `../arkhe-records/portability_results.json`. Look for `status` equal to `PASS` and `offline_rebuild_files_identical` equal to 12. This confirms that all 12 rebuilt files match the archive. Tree inference comes next. The [optional Jupyter notebook](examples/public_4gene/inspect_results.ipynb) walks through the checksums and the tree comparison.
 
 **Build the tree.** Install MAFFT, ClipKIT and IQ-TREE separately and put them on your PATH. This example needs no MrBayes installation.
 

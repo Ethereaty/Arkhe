@@ -6,21 +6,20 @@ import sys
 from pathlib import Path
 from typing import NoReturn
 
-from .i18n import translate
 from . import application_main
 from .accession_input import AccessionInputError
+from .analysis_service import AnalysisCreationError
 from .brand import APPLICATION_NAME, ARKHE_VERSION
 from .configuration import ConfigurationError
+from .i18n import translate
 from .input_standardization import InputStandardizationError
-from .analysis_service import AnalysisCreationError
-from .project import ProjectError
+from .mpi_tools import MpiToolError
+from .project import ProjectError, ProjectNotFoundError
 from .project_scope import ProjectLockError, ProjectScopeError
 from .repository import RepositoryError
 from .taxa import TaxaError
 from .workflow_builder import WorkflowBuildError
 from .workflow_schema import WorkflowSchemaError
-from .mpi_tools import MpiToolError
-
 
 MODERN_PROJECT_USER_ERRORS = (
     ProjectError,
@@ -40,21 +39,13 @@ MODERN_PROJECT_USER_ERRORS = (
 )
 
 
-PUBLIC_HELP = """ARKHE — project-oriented reproducible integrative taxonomy analysis
+def _cli_text(key: str) -> str:
+    # Keep help and recovery instructions readable even with a broken config.
+    try:
+        return translate(key)
+    except ConfigurationError:
+        return translate(key, "en")
 
-Usage:
-  arkhe                         Open the interactive analysis home
-  arkhe analysis new            Create an analysis and freeze its settings
-  arkhe analysis list           List analyses in a project
-  arkhe analysis show ID        Inspect inputs and settings
-  arkhe analysis resume [ID]    Execute the frozen workflow
-  arkhe preflight               Check installed tools
-  arkhe config                  Manage user configuration
-  arkhe tools install           Manage external tools
-  arkhe --lang en|zh-CN         Select the interface language
-  arkhe --version               Show version information
-  arkhe help legacy             Show compatibility commands
-"""
 
 LEGACY_HELP = """ARKHE compatibility commands
 
@@ -177,7 +168,7 @@ def _dispatch(argv: list[str] | None = None) -> None:
         print(f"{APPLICATION_NAME} {ARKHE_VERSION}")
         return
     if arguments and arguments[0] in {"-h", "--help", "help"}:
-        print((LEGACY_HELP if arguments == ["help", "legacy"] else PUBLIC_HELP).rstrip())
+        print((LEGACY_HELP if arguments == ["help", "legacy"] else _cli_text("public_help")).rstrip())
         return
     if (
         len(arguments) >= 2
@@ -205,6 +196,8 @@ def _dispatch(argv: list[str] | None = None) -> None:
 
         try:
             result = analysis_cli(arguments)
+        except ProjectNotFoundError as error:
+            _exit_with_user_error(error, category="analysis", hint=_cli_text("missing_project_hint"))
         except MODERN_PROJECT_USER_ERRORS as error:
             _exit_with_user_error(error, category="analysis")
         if result:

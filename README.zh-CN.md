@@ -1,4 +1,4 @@
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/ARKHE-dark.svg"><img src="docs/assets/ARKHE-light.svg" alt="一只背上有树枝状花纹的微笑海生扁虫" width="116"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/ARKHE-dark.svg"><img src="docs/assets/ARKHE-light.svg" alt="ARKHE 放射状系统发育树标志" width="104"></picture></p>
 
 # ARKHE
 
@@ -6,9 +6,9 @@
 
 由深圳大学 **Qi Zhong** 开发。
 
-树上标着 *Amemiyaia pacifica* 的那个末端，究竟用了哪四条序列？
+用自己的序列建树，或先试跑[果蝇](examples/arthropoda/README.md)、[灵长类](examples/vertebrata/README.md)的 COI 示例。下面用海生扁形动物的四基因数据演示如何从树的一个末端查回原始记录。
 
-2026 年 6 月，我在研究海生扁形动物时写了 [TreeWeaver](https://github.com/Ethereaty/arkhe/tree/66b22ffacaec662f47d80502ccd8e7cd106a7db0)，用来自动完成多基因建树的几个步骤。同年 12 月，我公开了它的后续版本 ARKHE。现在，从一棵树就能查回对应的标本、序列、参数、软件版本和分析时的警告。
+树上标着 *Amemiyaia pacifica* 的那个末端，究竟用了哪四条序列？
 
 [运行示例](#运行示例) · [分析自己的数据](#分析自己的数据) · [中文教程](ARKHE_中文使用教程.md) · [English](README.md) · [下载版本](https://github.com/Ethereaty/arkhe/releases)
 
@@ -18,6 +18,8 @@
 </picture>
 
 *高亮末端的样本编号为 `YO20170823_01`。* [四份原始记录](docs/readme-example/README.md#trace-the-highlighted-tip)都标注了该编号。图右仅展示修剪后 COI 比对中的 15 列，建树使用全部四个基因。本文插图均省略枝长。
+
+2026 年 6 月，我在研究海生扁形动物时写了 [TreeWeaver](https://github.com/Ethereaty/arkhe/tree/66b22ffacaec662f47d80502ccd8e7cd106a7db0)，用来自动完成多基因建树的几个步骤。同年 12 月，我公开了它的后续版本 ARKHE。现在，从一棵树就能查回对应的标本、序列、参数、软件版本和分析时的警告。
 
 ## 两次建树，哪里变了？
 
@@ -50,6 +52,8 @@ arkhe --version
 ```bash
 python examples/public_4gene/frozen_inputs/verify_offline.py --output ../arkhe-records
 ```
+
+打开 `../arkhe-records/portability_results.json`。若 `status` 为 `PASS`，且 `offline_rebuild_files_identical` 为 12，说明 12 个输入文件均与存档一致。这一步还没有建树。 也可以用[双语 Jupyter 笔记本](examples/public_4gene/inspect_results.ipynb)逐项查看校验结果和建树对照。
 
 **运行四基因建树。** 另行安装 MAFFT、ClipKIT 和 IQ-TREE，确认终端可以直接调用它们。本例无需安装 MrBayes。
 

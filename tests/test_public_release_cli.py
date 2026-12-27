@@ -36,6 +36,25 @@ class ReleaseCliTests(unittest.TestCase):
                            "--create-project", "--project-root", str(self.root), "--analysis-id", "demo",
                            "--input", f"{marker}={source}", *args)
 
+    def test_chinese_home_help(self):
+        status, output = self.invoke("--lang", "zh-CN", "--help")
+        self.assertEqual(status, 0)
+        self.assertIn("新建分析", output)
+        self.assertIn("arkhe preflight", output)
+        self.assertIn("arkhe analysis resume", output)
+
+    def test_missing_project_has_actionable_hint(self):
+        for lang, hint in [("en", "directory"), ("zh-CN", "项目目录")]:
+            with self.subTest(lang=lang):
+                status, output = self.invoke(
+                    "--lang", lang, "analysis", "list", "--project-root", str(self.root)
+                )
+                self.assertEqual(status, 2)
+                self.assertIn(str(self.root / "project.json"), output)
+                self.assertIn("--project-root", output)
+                self.assertIn(hint, output)
+                self.assertFalse(self.root.exists())
+
     def test_code_required_and_stops_advisory(self):
         status, output = self.create()
         self.assertNotEqual(0, status)
@@ -75,6 +94,7 @@ class ReleaseCliTests(unittest.TestCase):
 
     def import_public_coi(self, mixed=False):
         from Bio import SeqIO
+
         from arkhe.ncbi_records import FetchResult, record_from_seqrecord
         from arkhe.project import ProjectGeneConfig, ProjectStore
 

@@ -62,7 +62,7 @@ class CliUx055Tests(unittest.TestCase):
             root = Path(temporary_directory) / "empty"
             root.mkdir()
 
-            help_result = self.run_cli(root, ["--help"])
+            help_result = self.run_cli(root, ["--help"], language="en")
             self.assertEqual(0, help_result.returncode, help_result.stderr)
             self.assertIn(
                 "ARKHE — project-oriented reproducible integrative taxonomy analysis",
