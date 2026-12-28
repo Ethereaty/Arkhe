@@ -32,6 +32,8 @@ The shared split groups *Amemiyaia* and *Discocelis*. In A the other internal sp
 
 The [run table](runs.tsv) contains matrix, partition and tree hashes. Compare the workflow with the direct IQ-TREE call **within each row**. Both comparisons gave matching unrooted tree files and a reported absolute log-likelihood difference of zero. Likelihoods across different alignments are not directly comparable.
 
+[Does the split change with every seed?](matched-seeds/README.md) Compare the same two alignments across 30 additional seeds and two IQ-TREE builds. The linked table contains the original unrooted trees and an offline checker.
+
 ## Reproduce the check
 
 Install the tools separately. From the source root, select the two ClipKIT executables in their own environments. Keep MAFFT and IQ-TREE unchanged. Substitute the actual executable paths on your machine.
