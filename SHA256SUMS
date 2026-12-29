@@ -11,8 +11,8 @@ ee569dde69bad5ddcff7746c2accfa9c989d059aa709abb21f4d9c9c2a009bc9  ./CONTRIBUTING
 194ae9bf5eca21e3261caa090037f0dbbda5825a996e8aee69b6f07e8532c130  ./DEVELOPMENT.md
 fc67249ef7447ed20f01b12df68e1ea906d95a99de8c356af1158de93922a8ba  ./LICENSE
 a2cf9ec53054bfb173e054a09383c107c05b6578fc86e7949fadea52adb459eb  ./MANIFEST.in
-e7bc3750b850224783cb67aa888a92fe81c94d0c8263086a4e0530837b9f7a59  ./README.md
-20338492a5fc614b2012735947e438064fd0de4e4e2cc6a8b1c48c81aaf2d971  ./README.zh-CN.md
+d2dc692d64d0356cd5878d59a8b0cdd81d71cc63cf5cab5968a04a760ffba40d  ./README.md
+7f993c58fd22704492f0a473134997f3acbdeac5dfbb4f0a3880201ddefabd4e  ./README.zh-CN.md
 e19b29dac1ff6104e2b090cdc7e7b424eb4e6d0014d51df2cd8e95c3318d82f8  ./SECURITY.md
 6d56e627c03084096c255ff3906b04920852e20aaf8026c5ecfcb03fcda297b7  ./arkhe/__init__.py
 f1636f5f0b2ce9be716c635a0b6e84079088f8deab6cb3d645ff9088c4dae749  ./arkhe/__main__.py
@@ -105,9 +105,14 @@ d5310380e33dda6af947af739da67f7bec06869916255fa00a6f59c3414401ee  ./docs/phase5_
 c455363acc562d7b49ff971b0818682526e413f7b751140bd4eaec5e2ab99eea  ./docs/project_brief.md
 db46d2cdfa468d9929e180c87238a1dbb952bc8144054a032abbf7fb44ee8b7b  ./docs/project_workflow_phase1.md
 5cdfbfa0e559ac52af7083a92ba237371ef0ec4786595fb4b8edef2e773ac67e  ./docs/public_case_study.md
-6e52a4c337938e2aedb2b3d800f198b5ab4029664aeb939fc66ff59426b1debd  ./docs/readme-example/README.md
+bdfb9e31ac49ec6af7ce84b4f98c38de33d94eca5dfe58811cd3b5ffffcb71ec  ./docs/readme-example/README.md
 699027b105490074519a44e997cbfbef209674769922005342610b6ae00c9396  ./docs/readme-example/clipkit-2.17.0.nwk
 406fc37db55c9a4523985ca37d6f0174616babc98c6ec30f35966f3a269d0867  ./docs/readme-example/clipkit-2.7.0.nwk
+e05d0faee06f501f4aef4c1e54841b9bfa35d6f928d861a91656539d5312c29a  ./docs/readme-example/matched-seeds/3517.fa
+c5b2e575551c122c6681d3d46108e8a8cdadf40ca90ac1f34f7ce48432c66d28  ./docs/readme-example/matched-seeds/3517.txt
+641b3b2884e90acfb650c9cb551a19ed2d4ed762d6288ad972704d6b34a6fecd  ./docs/readme-example/matched-seeds/README.md
+70e6683ba8327228f8f2e55680b993baed0e748a1ca9b3dcf6a765e11a4e1676  ./docs/readme-example/matched-seeds/check.py
+7826d9d07538705c68d45e0c4762ffc324b0705d3f75074f4581f35b5526cece  ./docs/readme-example/matched-seeds/searches.tsv
 649cb0f8729453e403cc11cd5788d4e97bf07d6bccac9021002592b925f05680  ./docs/readme-example/runs.tsv
 2b0e7d5bf160c9901716b5d123c07bf42fa1a4d5d733262fdc47942ebcf160bd  ./docs/readme-example/tips.tsv
 4cb5d98a6a036482991a52afaba142723c38806c62556389b8be1bd62ba93922  ./docs/reference.md

@@ -34,7 +34,7 @@
 
 橙色标出了两次分析中不同的分支，二者的支持度都偏低（44% 和 54%）。两次分析都不足以确认 *Echinoplana* 的系统位置。每次使用对应的矩阵单独调用 IQ-TREE，都复现了 Arkhe 流程得到的树和似然值。
 
-[查看两棵原始树、位点记录与复核方法](docs/readme-example/README.md)
+[查看两棵原始树、位点记录与复核方法](docs/readme-example/README.md) · [换 30 个随机种子复核结果](docs/readme-example/matched-seeds/README.md)
 
 ## 运行示例
 

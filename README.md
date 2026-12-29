@@ -34,7 +34,7 @@ We ran the same 20 public records through Arkhe 0.7.1 twice. We changed the Clip
 
 The orange branches show two possible placements of *Echinoplana*. Neither has strong support (44% and 54%), so this comparison leaves its position unresolved. In each run, calling IQ-TREE directly on that run’s matrix reproduced the same tree and likelihood as the workflow.
 
-[Inspect both trees, the site counts and the exact settings](docs/readme-example/README.md)
+[Inspect both trees, the site counts and the exact settings](docs/readme-example/README.md) · [Repeat the comparison across 30 more seeds](docs/readme-example/matched-seeds/README.md)
 
 ## Run the example
 
